@@ -11,8 +11,12 @@ Create this `launch.json`
         "program": "${workspaceFolder}/goblint.byte",
         "arguments": [
           "tests/regression/01-cpa/76-bitfield.c",
-          "--set", "ana.activated","['bitfield']",
+          "--set", "ana.activated","['base','mallocWrapper','mutex','mutexEvents','access']",
+          "--enable", "ana.int.bitfield",
           "--dbg.level", "debug",
+          "--trace", "evalint" ,
+          "--trace", "bitfield",
+          "--trace", "branch",
           "--html",
         ],
         "env": {
